@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOREST LOVER — Immersive Wildlife Photography & Visual Stories</title>
+  <meta name="description" content="An immersive 3D wildlife photography portfolio. Enter the wild and experience the unseen beauty of ancient forests and majestic animals.">
+
+  <!-- Google Fonts: Editorial Serif + Modern Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles (Light Theme System) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="scroll-locked">
+
+  <!-- Custom Context-Aware Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-follower">
+    <svg viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22"></circle>
+    </svg>
+    <span class="custom-cursor-label">EXPLORE</span>
+  </div>
+
+  <!-- Ambient Grain Overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- Persistent 3D Three.js Forest World Canvas -->
+  <canvas id="webgl-forest-canvas"></canvas>
+
+  <!-- ==========================================================================
+       PART 2 — CINEMATIC ENTRANCE SCREEN (Strict Viewport & Scroll Locked)
+       ========================================================================== -->
+  <section class="entrance-gateway" id="entrance-gateway">
+    <!-- Photorealistic dense forest backdrop replacing any cartoonish element -->
+    <img class="gateway-backdrop-photo" src="assets/images/forest-real-entrance.jpg" alt="Photorealistic dense misty forest glade">
+
+    <div class="gateway-top-bar">
+      <span>FOREST ARCHIVE // 2026</span>
+      <span>SANCTUARY OF THE UNSEEN</span>
+    </div>
+
+    <div class="gateway-center-lockup">
+      <!-- Interactive wildlife eye tracking cursor homage -->
+      <div class="gateway-eye-sensor" title="The forest is watching">
+        <div class="eye-socket"><div class="eye-pupil"></div></div>
+        <div class="eye-socket"><div class="eye-pupil"></div></div>
+      </div>
+
+      <div class="gateway-subtitle">WILDLIFE PHOTOGRAPHY & VISUAL STORIES</div>
+      <h1 class="gateway-brand-title">FOREST LOVER</h1>
+      <p class="gateway-manifesto">"Every wild moment has a story."</p>
+
+      <div class="gateway-entrance-actions">
+        <button class="btn-enter-wild" id="btn-enter-wild">
+          <span>ENTER THE WILD</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </button>
+        <button class="btn-enter-silent" id="btn-enter-silent">ENTER WITHOUT AUDIO</button>
+      </div>
+    </div>
+
+    <div class="gateway-bottom-bar">
+      <span>CLICK & DRAG TO EXPLORE ENVIRONMENT</span>
+      <span>PROCEDURAL NATURAL SOUNDSCAPE</span>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MINIMAL FLOATING SITE HEADER (LIGHT THEME)
+       ========================================================================== -->
+  <header class="site-header hidden">
+    <a href="#hero" class="header-brand">
+      <svg class="brand-leaf-icon" viewBox="0 0 24 24">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+      </svg>
+      <span class="brand-text-logo">FOREST LOVER</span>
+    </a>
+
+    <div class="header-actions">
+      <div class="header-explore-hint">DRAG TO EXPLORE THE WILD</div>
+      <button class="menu-trigger-btn" id="menu-trigger-btn" aria-label="Toggle Menu">
+        <span class="menu-dot"></span>
+        <span class="menu-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       FULLSCREEN CINEMATIC NAVIGATION OVERLAY (LIGHT THEME)
+       ========================================================================== -->
+  <div class="cinematic-nav-overlay" id="cinematic-nav-overlay">
+    <div class="nav-grid">
+      <ul class="nav-links-list">
+        <li class="nav-item">
+          <a href="#hero" class="nav-link"><span class="nav-num">01</span><span class="nav-text">Sanctuary</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#storytelling" class="nav-link"><span class="nav-num">02</span><span class="nav-text">The Forest Journey</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#gallery" class="nav-link"><span class="nav-num">03</span><span class="nav-text">Discover the Unseen</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#collections" class="nav-link"><span class="nav-num">04</span><span class="nav-text">Habitat Realms</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link"><span class="nav-num">05</span><span class="nav-text">Behind the Lens</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#expeditions" class="nav-link"><span class="nav-num">06</span><span class="nav-text">Where the Wild Lives</span></a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link"><span class="nav-num">07</span><span class="nav-text">Connect</span></a>
+        </li>
+      </ul>
+
+      <div class="nav-side-preview">
+        <div class="nav-preview-box">
+          <img src="assets/images/tiger-portrait.jpg" alt="Bengal Tiger Portrait">
+        </div>
+        <p class="nav-side-quote">"To photograph wildlife is not to conquer nature, but to surrender to its patient rhythms."</p>
+      </div>
+    </div>
+
+    <div class="nav-footer-bar">
+      <span>FOREST LOVER ARCHIVE © 2026</span>
+      <div class="nav-socials">
+        <a href="#contact">Instagram</a>
+        <a href="#contact">National Geographic</a>
+        <a href="#contact">Lens Collective</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       PERSISTENT AUDIO HUD (Natural Forest Ambience)
+       ========================================================================== -->
+  <div class="audio-hud">
+    <button class="audio-toggle-btn" id="audio-toggle-btn" aria-label="Toggle Sound">
+      <div class="equalizer-bars">
+        <span class="equalizer-bar"></span>
+        <span class="equalizer-bar"></span>
+        <span class="equalizer-bar"></span>
+        <span class="equalizer-bar"></span>
+      </div>
+    </button>
+    <span class="audio-label" id="audio-status-text">Audio Inactive</span>
+  </div>
+
+  <!-- World Interaction HUD Hint -->
+  <div class="world-interaction-overlay">
+    <div class="drag-instruction-badge">
+      <span class="pulse-dot"></span>
+      <span>DRAG TO EXPLORE THE WILD</span>
+    </div>
+    <span class="hold-to-discover-badge">CLICK & HOLD TO AWAKEN WILDLIFE</span>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN SCROLLABLE CONTENT WRAPPER
+       ========================================================================== -->
+  <div class="main-experience-container">
+
+    <!-- PART 5 — MAIN HERO EXPERIENCE -->
+    <section class="hero-editorial-section" id="hero">
+      <div class="hero-content-block">
+        <div class="hero-tagline">ROYAL BENGAL TIGER // RANTHAMBORE</div>
+        <h2 class="hero-headline">THE WILD IS WHERE THE STORY BEGINS.</h2>
+        <p class="hero-description">Capturing the untamed beauty of nature, one extraordinary moment at a time. Through ancient forest canopies, mist, and deep wilderness.</p>
+        <div class="scroll-indicator-wrap">
+          <div class="scroll-line"></div>
+          <span>SCROLL TO ENTER THE FOREST</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4 & 7 — CINEMATIC FOREST JOURNEY (Continuous Scenes A–F) -->
+    <section class="cinematic-storytelling-wrap" id="storytelling">
+      <!-- Scene A: Entering the Forest -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/forest-sunlight-path.jpg" alt="Sunlight path through tall trees">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE A // ENTERING THE FOREST</div>
+          <h2 class="scene-heading">WHERE SILENCE SPEAKS.</h2>
+          <p class="scene-body">You step across the threshold into an ancient woodland. Early morning sunlight filters through towering sal and teak canopies, illuminating dew-drenched ferns and pathways untouched by time.</p>
+        </div>
+      </div>
+
+      <!-- Scene B: Deeper Into the Wilderness -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/forest-deep-moss.jpg" alt="Dense green mossy forest with climbing vines">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE B // DEEPER INTO THE WILDERNESS</div>
+          <h2 class="scene-heading">THE FOREST NEVER STOPS BREATHING.</h2>
+          <p class="scene-body">Vines cascade like green waterfalls. The floor is blanketed in moss, fallen teak leaves, and rich earth. Here, the air cools and the pulse of the living ecosystem quickens.</p>
+        </div>
+      </div>
+
+      <!-- Scene C: The First Wildlife Encounter (The Silent Hunter) -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/tiger-hero.jpg" alt="Bengal tiger walking stealthily">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE C // THE SILENT HUNTER</div>
+          <h2 class="scene-heading">SOME MOMENTS ARE WORTH WAITING FOR.</h2>
+          <p class="scene-body">Four days in patient silence inside an open hide. Through monsoon bamboo shoots, the sovereign Bengal tiger strides forth, completely aware yet unperturbed by our presence.</p>
+        </div>
+      </div>
+
+      <!-- Scene D: Birds of the Forest -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/bird-kingfisher.jpg" alt="Kingfisher on branch near water">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE D // BIRDS OF THE FOREST</div>
+          <h2 class="scene-heading">EVERY MOVEMENT TELLS A STORY.</h2>
+          <p class="scene-body">Perched in still concentration over the jungle stream, the kingfisher's iridescent plumage ignites with flashes of turquoise and azure before slicing the water at blinding speed.</p>
+        </div>
+      </div>
+
+      <!-- Scene E: The Forest Giants -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/elephant-family.jpg" alt="Asian Elephant herd moving through forest">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE E // THE FOREST GIANTS</div>
+          <h2 class="scene-heading">KEEPER OF ANCIENT PATHWAYS.</h2>
+          <p class="scene-body">An elephant matriarch leads her multi-generational family along migration corridors carved centuries before civilization. Their footsteps move with astonishing, quiet dignity.</p>
+        </div>
+      </div>
+
+      <!-- Scene F: The Hidden Wildlife -->
+      <div class="story-scene">
+        <img class="scene-backdrop" src="assets/images/leopard-tree.jpg" alt="Indian Leopard resting in tree canopy">
+        <div class="scene-gradient-overlay"></div>
+        <div class="scene-caption-box">
+          <div class="scene-step-num">SCENE F // THE HIDDEN WILDLIFE</div>
+          <h2 class="scene-heading">RARE MOMENTS. TIMELESS MEMORIES.</h2>
+          <p class="scene-body">High in the teak branches, the spotted leopard rests in dappled shadow—a master of camouflage whose golden eyes track every rustle across the forest floor.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 9 — DISCOVER THE UNSEEN (EXPANDED DIVERSE WILDLIFE GALLERY) -->
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-header-row">
+        <div>
+          <div class="section-label">CURATED WILDLIFE EXHIBITION</div>
+          <h2 class="section-title">DISCOVER THE UNSEEN</h2>
+          <p class="section-subtitle">A world of extraordinary wildlife, captured through patience, passion, and perspective across pristine ecosystems.</p>
+        </div>
+
+        <div class="category-filter-pills">
+          <button class="filter-pill active" data-filter="all">All</button>
+          <button class="filter-pill" data-filter="big-cats">Big Cats</button>
+          <button class="filter-pill" data-filter="large-mammals">Large Mammals</button>
+          <button class="filter-pill" data-filter="small-mammals">Small Mammals</button>
+          <button class="filter-pill" data-filter="birds">Birds</button>
+          <button class="filter-pill" data-filter="reptiles">Reptiles & Nature</button>
+        </div>
+      </div>
+
+      <div class="gallery-editorial-grid">
+        <!-- 1. Bengal Tiger Portrait (Span 8) -->
+        <div class="photo-card span-8" data-category="big-cats" data-caption="An extraordinary dawn encounter in the heart of Ranthambore National Park.">
+          <div class="photo-card-media">
+            <img src="assets/images/tiger-portrait.jpg" alt="Bengal Tiger Portrait" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">PANTHERA TIGRIS // BIG CATS</div>
+            <h3 class="card-title">THE SOVEREIGN GAZE</h3>
+            <div class="card-meta"><span>Ranthambore National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 2. Indian Leopard (Span 4) -->
+        <div class="photo-card span-4" data-category="big-cats" data-caption="Perched high on the teak boughs, camouflaged against morning sun.">
+          <div class="photo-card-media">
+            <img src="assets/images/leopard-gaze.jpg" alt="Indian Leopard Gaze" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">PANTHERA PARDUS // BIG CATS</div>
+            <h3 class="card-title">SILENT SHADOW</h3>
+            <div class="card-meta"><span>Kabini Reserve, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 3. Asiatic Lion (Span 4) -->
+        <div class="photo-card span-4" data-category="big-cats" data-caption="The majestic pride leader resting under dry scrub thorn in Gir.">
+          <div class="photo-card-media">
+            <img src="assets/images/asiatic-lion.jpg" alt="Asiatic Lion" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">PANTHERA LEO PERSICA // BIG CATS</div>
+            <h3 class="card-title">KING OF GIR</h3>
+            <div class="card-meta"><span>Gir National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 4. Asian Elephant Herd (Span 8) -->
+        <div class="photo-card span-8" data-category="large-mammals" data-caption="The matriarch leads the lineage across ancient migratory paths.">
+          <div class="photo-card-media">
+            <img src="assets/images/elephant-family.jpg" alt="Asian Elephant Family" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">ELEPHAS MAXIMUS // LARGE MAMMALS</div>
+            <h3 class="card-title">GENTLE GIANTS</h3>
+            <div class="card-meta"><span>Jim Corbett National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 5. Indian One-Horned Rhino (Span 6) -->
+        <div class="photo-card span-6" data-category="large-mammals" data-caption="Prehistoric majesty grazing peacefully in tall elephant grass.">
+          <div class="photo-card-media">
+            <img src="assets/images/rhino-kaziranga.jpg" alt="One-Horned Rhinoceros" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">RHINOCEROS UNICORNIS // LARGE MAMMALS</div>
+            <h3 class="card-title">PREHISTORIC SENTINEL</h3>
+            <div class="card-meta"><span>Kaziranga National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 6. Indian Gaur / Bison (Span 6) -->
+        <div class="photo-card span-6" data-category="large-mammals" data-caption="Enormous muscular bull watching from the edge of the bamboo thicket.">
+          <div class="photo-card-media">
+            <img src="assets/images/gaur-bison.jpg" alt="Indian Gaur Bison" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">BOS GAURUS // LARGE MAMMALS</div>
+            <h3 class="card-title">FOREST TITAN</h3>
+            <div class="card-meta"><span>Bandipur Tiger Reserve, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 7. Spotted Deer in Mist (Span 4) -->
+        <div class="photo-card span-4" data-category="large-mammals" data-caption="Grazing in the early morning meadow as sunlight cuts through mist.">
+          <div class="photo-card-media">
+            <img src="assets/images/deer-mist.jpg" alt="Spotted Deer in Mist" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">AXIS AXIS // LARGE MAMMALS</div>
+            <h3 class="card-title">DAWN PATROL</h3>
+            <div class="card-meta"><span>Kanha National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 8. Sambar Deer (Span 4) -->
+        <div class="photo-card span-4" data-category="large-mammals" data-caption="Alert stag sounding an alarm call echoing through the forest.">
+          <div class="photo-card-media">
+            <img src="assets/images/sambar-deer.jpg" alt="Sambar Deer" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">RUSA UNICOLOR // LARGE MAMMALS</div>
+            <h3 class="card-title">SENTINEL OF THE WOODS</h3>
+            <div class="card-meta"><span>Ranthambore, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 9. Wild Boar (Span 4) -->
+        <div class="photo-card span-4" data-category="large-mammals" data-caption="Foraging along muddy riverbanks in the late evening light.">
+          <div class="photo-card-media">
+            <img src="assets/images/wild-boar.jpg" alt="Wild Boar" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">SUS SCROFA // LARGE MAMMALS</div>
+            <h3 class="card-title">EARTH FORAGER</h3>
+            <div class="card-meta"><span>Corbett National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 10. Sloth Bear (Span 6) -->
+        <div class="photo-card span-6" data-category="small-mammals" data-caption="Shaggy bear foraging for termites in rock crevasses.">
+          <div class="photo-card-media">
+            <img src="assets/images/sloth-bear.jpg" alt="Sloth Bear" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">MELURSUS URSINUS // SMALL MAMMALS</div>
+            <h3 class="card-title">SHADOW GLEANER</h3>
+            <div class="card-meta"><span>Daroji Bear Sanctuary, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 11. Golden Jackal (Span 6) -->
+        <div class="photo-card span-6" data-category="small-mammals" data-caption="Clever canine trotting across open grasslands at twilight.">
+          <div class="photo-card-media">
+            <img src="assets/images/golden-jackal.jpg" alt="Golden Jackal" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">CANIS AUREUS // SMALL MAMMALS</div>
+            <h3 class="card-title">TWILIGHT ROAMER</h3>
+            <div class="card-meta"><span>Velavadar Blackbuck Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 12. Langur Monkey (Span 4) -->
+        <div class="photo-card span-4" data-category="small-mammals" data-caption="Gray langur providing aerial lookouts from high canopy boughs.">
+          <div class="photo-card-media">
+            <img src="assets/images/langur-monkey.jpg" alt="Gray Langur" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">SEMNOPITHECUS // SMALL MAMMALS</div>
+            <h3 class="card-title">CANOPY SCOUT</h3>
+            <div class="card-meta"><span>Pench National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 13. Red Panda (Span 4) -->
+        <div class="photo-card span-4" data-category="small-mammals" data-caption="Curled among moss-draped oak trees in the Himalayan foothills.">
+          <div class="photo-card-media">
+            <img src="assets/images/red-panda.jpg" alt="Red Panda" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">AILURUS FULGENS // SMALL MAMMALS</div>
+            <h3 class="card-title">CANOPY JEWEL</h3>
+            <div class="card-meta"><span>Singalila National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 14. Indian Peafowl (Span 4) -->
+        <div class="photo-card span-4" data-category="birds" data-caption="Iridescent peacock train unfurled in courtship dance under monsoon showers.">
+          <div class="photo-card-media">
+            <img src="assets/images/indian-peafowl.jpg" alt="Indian Peafowl" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">PAVO CRISTATUS // BIRDS</div>
+            <h3 class="card-title">ROYAL SPLENDOR</h3>
+            <div class="card-meta"><span>Keoladeo National Park, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 15. Kingfisher (Span 6) -->
+        <div class="photo-card span-6" data-category="birds" data-caption="Azure feathers gleaming against shaded backwaters.">
+          <div class="photo-card-media">
+            <img src="assets/images/bird-kingfisher.jpg" alt="White-throated Kingfisher" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">HALCYON SMYRNENSIS // BIRDS</div>
+            <h3 class="card-title">AZURE FLASH</h3>
+            <div class="card-meta"><span>Sundarbans Mangroves, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 16. Crested Serpent Eagle (Span 6) -->
+        <div class="photo-card span-6" data-category="birds" data-caption="Piercing raptor gaze surveying the forest floor from high branches.">
+          <div class="photo-card-media">
+            <img src="assets/images/bird-eagle.jpg" alt="Crested Serpent Eagle" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">SPILORNIS CHEELA // BIRDS</div>
+            <h3 class="card-title">CANOPY VANGUARD</h3>
+            <div class="card-meta"><span>Nagarhole Forest, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 17. Mugger Crocodile (Span 6) -->
+        <div class="photo-card span-6" data-category="reptiles" data-caption="Basking on mud banks with ancient reptilian stillness.">
+          <div class="photo-card-media">
+            <img src="assets/images/crocodile-mugger.jpg" alt="Mugger Crocodile" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">CROCODYLUS PALUSTRIS // REPTILES</div>
+            <h3 class="card-title">ANCIENT LURKER</h3>
+            <div class="card-meta"><span>Chambal River Sanctuary, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+
+        <!-- 18. Canopy Butterfly (Span 6) -->
+        <div class="photo-card span-6" data-category="reptiles" data-caption="Delicate wings catching the emerald rays of mid-day canopy light.">
+          <div class="photo-card-media">
+            <img src="assets/images/butterfly-canopy.jpg" alt="Forest Butterfly" loading="lazy">
+          </div>
+          <div class="photo-card-overlay">
+            <div class="card-taxonomy-badge">LEPIDOPTERA // NATURAL MOMENTS</div>
+            <h3 class="card-title">EMERALD WING</h3>
+            <div class="card-meta"><span>Western Ghats Rainforest, India</span></div>
+          </div>
+          <div class="expand-icon-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 8 — EXPLORE WILDLIFE HABITAT COLLECTIONS -->
+    <section class="collections-section" id="collections">
+      <div class="section-label">HABITATS & REALMS</div>
+      <h2 class="section-title">EXPLORE THE WILD</h2>
+      <p class="section-subtitle">Discover the incredible diversity of life through the lens. Select an ecosystem to enter its unique sensory sphere.</p>
+
+      <div class="collection-cards-list">
+        <!-- Collection 1 -->
+        <div class="collection-strip">
+          <img class="collection-bg-img" src="assets/images/tiger-stream.jpg" alt="Big Cats Realm">
+          <div class="collection-info-wrap">
+            <div class="collection-number">REALM // 01</div>
+            <h3 class="collection-name">The Kingdom of Big Cats</h3>
+          </div>
+          <div class="collection-stats">
+            <div>38 PHOTOGRAPHS</div>
+            <span>PANTHERA ARCHIVE</span>
+          </div>
+        </div>
+
+        <!-- Collection 2 -->
+        <div class="collection-strip">
+          <img class="collection-bg-img" src="assets/images/bird-eagle.jpg" alt="Birds of the Wild">
+          <div class="collection-info-wrap">
+            <div class="collection-number">REALM // 02</div>
+            <h3 class="collection-name">Birds of the Wild</h3>
+          </div>
+          <div class="collection-stats">
+            <div>54 PHOTOGRAPHS</div>
+            <span>AVIAN CHRONICLES</span>
+          </div>
+        </div>
+
+        <!-- Collection 3 -->
+        <div class="collection-strip">
+          <img class="collection-bg-img" src="assets/images/elephant-dust.jpg" alt="Giants of the Forest">
+          <div class="collection-info-wrap">
+            <div class="collection-number">REALM // 03</div>
+            <h3 class="collection-name">Giants of the Forest</h3>
+          </div>
+          <div class="collection-stats">
+            <div>29 PHOTOGRAPHS</div>
+            <span>MEGAFAUNA STUDIES</span>
+          </div>
+        </div>
+
+        <!-- Collection 4 -->
+        <div class="collection-strip">
+          <img class="collection-bg-img" src="assets/images/forest-deep.jpg" alt="Life Beneath the Canopy">
+          <div class="collection-info-wrap">
+            <div class="collection-number">REALM // 04</div>
+            <h3 class="collection-name">Life Beneath the Canopy</h3>
+          </div>
+          <div class="collection-stats">
+            <div>42 PHOTOGRAPHS</div>
+            <span>FOREST ECOSYSTEMS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 9 — BEHIND THE LENS (PHOTOGRAPHER ETHOS & EDITORIAL) -->
+    <section class="behind-lens-section" id="about">
+      <div class="ethos-grid">
+        <div class="ethos-image-wrapper">
+          <img src="assets/images/photographer-field.jpg" alt="Wildlife Photographer in Forest">
+          <div class="ethos-badge">
+            <div class="ethos-badge-title">IN THE FIELD</div>
+            <div class="ethos-badge-desc">600mm f/4 Prime Telephoto</div>
+          </div>
+        </div>
+
+        <div class="ethos-text-wrapper">
+          <div class="section-label">BEHIND THE LENS</div>
+          <blockquote class="ethos-quote">
+            "Photography is not simply about capturing an image. It is about understanding nature, respecting wildlife, and waiting for the moments that cannot be repeated."
+          </blockquote>
+          <p class="ethos-bio">
+            For over a decade, our expedition lens has documented the most elusive apex predators and fragile habitats across the subcontinent. Working in ethical silence with minimal footprint, each frame celebrates the raw vitality and dignity of living creatures in their ancestral homes.
+          </p>
+
+          <div class="ethos-spec-grid">
+            <div>
+              <div class="spec-number">14+</div>
+              <div class="spec-title">Years in the Wild</div>
+            </div>
+            <div>
+              <div class="spec-number">48</div>
+              <div class="spec-title">National Parks</div>
+            </div>
+            <div>
+              <div class="spec-number">100%</div>
+              <div class="spec-title">Ethical Encounters</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 10 — EXPEDITIONS & NATURAL HABITATS -->
+    <section class="expeditions-section" id="expeditions">
+      <div class="section-label">EXPEDITION LOGS</div>
+      <h2 class="section-title">WHERE THE WILD LIVES</h2>
+      <p class="section-subtitle">A visual cartography of pristine sanctuaries and national preserves across the Indian wilderness.</p>
+
+      <div class="expedition-cards-grid">
+        <!-- Park 1 -->
+        <div class="expedition-card">
+          <img class="expedition-bg" src="assets/images/ranthambore-park.jpg" alt="Ranthambore National Park">
+          <div class="expedition-overlay"></div>
+          <div class="expedition-info">
+            <div class="expedition-coord">26.0173° N, 76.5026° E</div>
+            <h3 class="expedition-name">Ranthambore</h3>
+            <p class="expedition-biome">Dry Deciduous Forest & Ancient Ruins</p>
+            <div class="expedition-wildlife-tags">
+              <span class="wildlife-tag">Bengal Tiger</span>
+              <span class="wildlife-tag">Leopard</span>
+              <span class="wildlife-tag">Marsh Crocodile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Park 2 -->
+        <div class="expedition-card">
+          <img class="expedition-bg" src="assets/images/kaziranga-park.jpg" alt="Kaziranga National Park">
+          <div class="expedition-overlay"></div>
+          <div class="expedition-info">
+            <div class="expedition-coord">26.5775° N, 93.1711° E</div>
+            <h3 class="expedition-name">Kaziranga</h3>
+            <p class="expedition-biome">Brahmaputra Floodplains & Tall Grass</p>
+            <div class="expedition-wildlife-tags">
+              <span class="wildlife-tag">One-Horned Rhino</span>
+              <span class="wildlife-tag">Wild Water Buffalo</span>
+              <span class="wildlife-tag">Swamp Deer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Park 3 -->
+        <div class="expedition-card">
+          <img class="expedition-bg" src="assets/images/corbett-park.jpg" alt="Jim Corbett National Park">
+          <div class="expedition-overlay"></div>
+          <div class="expedition-info">
+            <div class="expedition-coord">29.5300° N, 78.7747° E</div>
+            <h3 class="expedition-name">Jim Corbett</h3>
+            <p class="expedition-biome">Sub-Himalayan Sal Forests & Ramganga</p>
+            <div class="expedition-wildlife-tags">
+              <span class="wildlife-tag">Asian Elephant</span>
+              <span class="wildlife-tag">Bengal Tiger</span>
+              <span class="wildlife-tag">Gharial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 12 — CONTACT & INQUIRIES -->
+    <section class="contact-section" id="contact">
+      <div class="contact-layout-grid">
+        <div>
+          <div class="section-label">GET IN TOUCH</div>
+          <h2 class="section-title">LET'S CONNECT WITH THE WILD.</h2>
+          <p class="section-subtitle">For fine art archival prints, conservation collaborations, publications, and guided photographic expeditions.</p>
+
+          <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 16px;">
+            <div style="font-size: 13px; color: var(--forest); font-weight: 600; letter-spacing: 0.15em;">DIRECT STUDIO INQUIRY</div>
+            <div style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--forest-dark);">contact@forestlover.com</div>
+            <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">Studio base: New Delhi & Ranthambore Field Outpost.<br>Available worldwide for remote conservation assignments.</div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Your Full Name</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="Aiden Thorne" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" class="form-control" placeholder="aiden@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-interest">Area of Interest</label>
+              <select id="contact-interest" class="form-control">
+                <option value="fine-art-print">Fine Art Archival Prints</option>
+                <option value="editorial-licensing">Editorial & Commercial Licensing</option>
+                <option value="expedition-guiding">Private Expedition Guiding</option>
+                <option value="conservation">Conservation Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Your Message</label>
+              <textarea id="contact-message" class="form-control" placeholder="Tell us about your project or print inquiry..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-contact">TRANSMIT INQUIRY</button>
+            <div class="form-feedback-message" id="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>FOREST LOVER // IMMERSIVE WILDLIFE ARCHIVE © 2026</div>
+      <div>ENTER THE WILD. EXPERIENCE THE UNSEEN.</div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       FULLSCREEN LIGHTBOX MODAL VIEWER
+       ========================================================================== -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-content-box">
+      <div class="lightbox-header-bar">
+        <div class="lightbox-title-wrap">
+          <p id="lightbox-category">PANTHERA TIGRIS // BIG CATS</p>
+          <h3 id="lightbox-title">THE SOVEREIGN GAZE</h3>
+        </div>
+        <button class="btn-close-lightbox" id="btn-close-lightbox" aria-label="Close Lightbox">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-main-viewer">
+        <button class="lightbox-nav-arrow prev" id="lightbox-btn-prev" aria-label="Previous Photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <img class="lightbox-main-img" id="lightbox-main-img" src="" alt="Wildlife Full View">
+        <button class="lightbox-nav-arrow next" id="lightbox-btn-next" aria-label="Next Photo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="lightbox-footer-info">
+        <span id="lightbox-location">Ranthambore National Park, India</span>
+        <span id="lightbox-caption">"An extraordinary encounter in the heart of the forest."</span>
+        <span>USE ← → KEYS TO NAVIGATE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor Libraries -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+
+  <!-- Core Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/world3d.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
